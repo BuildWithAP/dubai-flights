@@ -11,9 +11,10 @@ Once GitHub Pages is enabled, it's served at the Pages URL for this repo.
 ## How it works
 
 - **Map:** [Leaflet](https://leafletjs.com/) with CartoDB dark tiles. No API key.
-- **Data:** the [OpenSky Network](https://opensky-network.org) public REST API.
-  Every ~12 seconds the browser queries live aircraft *state vectors* inside a
-  bounding box around Dubai and draws a rotated plane marker for each one.
+- **Data:** the [airplanes.live](https://airplanes.live) community ADS-B API.
+  Every ~8 seconds the browser queries live aircraft within 250 nm of Dubai and
+  draws a rotated plane marker for each one. This API allows direct browser
+  access (CORS), so no proxy or server is needed.
 - **No backend, no build step, no secrets** — three static files (`index.html`,
   `style.css`, `app.js`). That's why it can run straight off GitHub Pages.
 
@@ -30,7 +31,6 @@ python3 -m http.server 8000
 
 ## Notes
 
-- OpenSky's anonymous API is rate-limited. If you see "Data unavailable", it's
-  usually the rate limit — it recovers on the next refresh. For heavier use, add
-  free OpenSky credentials.
-- Adjust the `BBOX` constant in `app.js` to watch a different region.
+- Coverage depends on community ADS-B receivers, so very low-altitude or remote
+  traffic may not appear. The map shows everything currently reported.
+- Adjust `CENTER` / `RADIUS_NM` in `app.js` to watch a different region.
